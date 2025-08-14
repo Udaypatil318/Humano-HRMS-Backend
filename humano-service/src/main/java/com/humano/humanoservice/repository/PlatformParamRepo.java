@@ -1,0 +1,11 @@
+package com.humano.humanoservice.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.humano.ampojo.entity.PlatformParam;
+
+@Repository
+public interface PlatformParamRepo extends JpaRepository<PlatformParam, Long> {
+
+}
