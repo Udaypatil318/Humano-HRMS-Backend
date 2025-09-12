@@ -21,8 +21,8 @@ public class MailConfig {
 //		String emailIdPlatformParam = platformParamRepository.findByParamKey(EMAIL_ID).get().getParamValue();
 //		String aPPlatformParam =platformParamRepository.findByParamKey(APP_PASSWORD).get().getParamValue();
 
-		String emailIdPlatformParam = "contact@amelioratesolutions.com";
-		String aPPlatformParam = "quvckppapndqyqmu";
+		String emailIdPlatformParam = "udaybpatil2121@gmail.com";
+		String aPPlatformParam = "mmhawavhqioyzdkz";
 
 		JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
 

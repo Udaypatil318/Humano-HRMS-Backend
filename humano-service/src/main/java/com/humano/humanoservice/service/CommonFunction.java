@@ -22,7 +22,6 @@ import com.humano.ampojo.entity.Media;
 import com.humano.ampojo.entity.PlatformParam;
 import com.humano.configservice.repository.PlatformParamRepository;
 import com.humano.humanoservice.exceptions.DataValidationException;
-import com.humano.humanoservice.util.S3Service;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 
@@ -32,11 +31,13 @@ public class CommonFunction {
 	Logger log = LoggerFactory.getLogger(CommonFunction.class);
 
 	private final PlatformParamRepository platformParamRepository;
-	private final S3Service s3Service;
+	// private final S3Service s3Service;
 
-	public CommonFunction(PlatformParamRepository platformParamRepository, S3Service s3Service) {
+	public CommonFunction(PlatformParamRepository platformParamRepository)
+	// S3Service s3Service)
+	{
 		this.platformParamRepository = platformParamRepository;
-		this.s3Service = s3Service;
+		// this.s3Service = s3Service;
 	}
 
 	public Boolean checkValidMobile(String credential) {
@@ -110,9 +111,10 @@ public class CommonFunction {
 					media.setFileName(media.getFileName().trim());
 
 					try {
-						String url = s3Service.uploadBase64File(media.getBase64(), media.getFileName());
+						// String url = s3Service.uploadBase64File(media.getBase64(),
+						// media.getFileName());
 						Media mediaSave = new Media();
-						mediaSave.setUrl(url);
+						// mediaSave.setUrl(url);
 						mediaSave.setFileName(media.getFileName());
 						mediaSave.setLabel(media.getLabel());
 
