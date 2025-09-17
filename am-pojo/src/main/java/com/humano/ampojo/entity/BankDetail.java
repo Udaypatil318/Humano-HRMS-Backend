@@ -1,5 +1,6 @@
 package com.humano.ampojo.entity;
 
+import com.fasterxml.jackson.annotation.JsonIncludeProperties;
 import com.humano.ampojo.enums.PaymentTypeEnum;
 
 import jakarta.persistence.Column;
@@ -37,6 +38,7 @@ public class BankDetail {
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "employee_id", nullable = false)
+	@JsonIncludeProperties({ "id", "employeeCode", "firstName", "lastName" })
 	private Employee employee;
 
 	public BankDetail() {

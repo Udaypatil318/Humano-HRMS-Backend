@@ -19,9 +19,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.humano.ampojo.dto.ErrorResponseEntity;
-import com.humano.ampojo.entity.Org;
 import com.humano.ampojo.entity.User;
-import com.humano.ampojo.enums.UserTypeEnum;
 
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -55,7 +53,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 		final String token = authHeader.substring(7);
 		try {
 			String username = jwtService.extractUsername(token);
-			UserTypeEnum userType = jwtService.extractEnumFromToken(token, "userType", UserTypeEnum.class);
+			// UserTypeEnum userType = jwtService.extractEnumFromToken(token, "userType",
+			// UserTypeEnum.class);
 
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
@@ -69,15 +68,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 					authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 					SecurityContextHolder.getContext().setAuthentication(authToken);
 					request.setAttribute(User.LOGIN_USER, userDetails);
-					request.setAttribute(User.USER_TYPE, userType);
+					// request.setAttribute(User.USER_TYPE, userType);
 
 					// extract from token
-					Long orgId = jwtService.extractAnyIdFromToken(token, "orgId");
+					// Long orgId = jwtService.extractAnyIdFromToken(token, "orgId");
 
 					// extract from database
-					Org orgDB = jwtService.fetchOrgById(orgId);
+					// Org orgDB = jwtService.fetchOrgById(orgId);
 
-					request.setAttribute(User.USER_ORG, orgDB);
+					// request.setAttribute(User.USER_ORG, orgDB);
 
 				}
 			}

@@ -49,7 +49,7 @@ public class JwtService {
 
 		Map<String, Object> claims = new HashMap<>();
 
-		return Jwts.builder().claims().add(claims).subject(username).issuer("nikhil")
+		return Jwts.builder().claims().add(claims).subject(username).issuer("uday")
 				.issuedAt(new Date(System.currentTimeMillis()))
 				.expiration(new Date(System.currentTimeMillis() + 8 * 60 * 60 * 1000)).and().signWith(generateKey())
 				.compact();

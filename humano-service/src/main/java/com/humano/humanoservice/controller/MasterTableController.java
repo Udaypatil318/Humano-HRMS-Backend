@@ -9,7 +9,6 @@ import jakarta.transaction.Transactional;
 
 @RestController
 @RequestMapping("/api/mdm")
-@Transactional
 public class MasterTableController {
 
 	private MasterTableService masterTableService;
